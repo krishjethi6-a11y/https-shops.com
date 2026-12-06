@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxora Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onclick="if(grid.style.display==='grid'&&!event.target.closest('.card,.pill,.mbox'))addCard()">
+
+<div id="ctbtn" class="pill" onclick="event.stopPropagation();home.style.display=ctbtn.style.display='none';bbar.style.display='block';ctpage.style.display='flex'">📞 Contact</div>
+<div id="bbar" class="pill" onclick="event.stopPropagation();grid.style.display=cbar.style.display=bbar.style.display=ctpage.style.display='none';home.style.display='flex';ctbtn.style.display='block'">← Back</div>
+<div id="cbar" class="pill" onclick="event.stopPropagation();clist.innerHTML=cart.length?cart.map((x,i)=>`<div>${i+1}. ${x.n} - <b>${x.c}${x.a.toLocaleString()}</b></div>`).join(''):'Empty';ctot.textContent=(cart[0]?.c||'₹')+' '+cart.reduce((s,x)=>s+x.a,0).toLocaleString();cmod.style.display='flex'">🛒 Cart (0) | ₹ 0</div>
+
+<div id="home">
+  <div class="logo"><img src="logo.jpeg"></div>
+  <h2 style="color:#1a1a5e;letter-spacing:3px">LUXORA CART</h2>
+  <button class="btn" onclick="event.stopPropagation();home.style.display=ctbtn.style.display='none';grid.style.display='grid';cbar.style.display=bbar.style.display='block'">Explore Products</button>
+</div>
+
+<div id="ctpage" onclick="event.stopPropagation()">
+  <div style="display:flex;gap:28px">
+    <a id="wa_lnk" target="_blank" class="big-ico" style="background:#25D366" title="WhatsApp"><svg width="46" height="46" fill="#fff" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm5.7 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-3-1.2-4.9-4.2-5-4.4-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.3.6.9 2 1 2.2 0 .1.1.3 0 .5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.4 1.5.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.3.7-.2l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.4z"/></svg></a>
+    <a id="em_lnk" class="big-ico" style="background:linear-gradient(135deg,#ea4335,#fbbc05)" title="Email"><svg width="46" height="46" fill="#fff" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+  </div>
+</div>
+
+<div id="grid"></div>
+<img src="background.jpeg">
+
+<div id="cmod" class="mod" onclick="event.stopPropagation()"><div class="mbox">
+  <h3 style="margin:0">🛒 CART</h3><div id="clist" style="background:#f4f9fc;padding:10px;border-radius:10px;margin:10px 0;text-align:left"></div>
+  <b>Total: <span id="ctot">₹ 0</span></b><br><br>
+  <button class="btn" style="width:100%" onclick="if(cart.length){cmod.style.display='none';pay(cart.map(x=>x.n).join(', '),cart.reduce((s,x)=>s+x.a,0),ctot.textContent)}">Proceed to Pay</button>
+  <button class="btn" style="background:#ef4444;margin-top:8px" onclick="cmod.style.display='none'">Close</button>
+</div></div>
+
+<div id="mod" class="mod" onclick="event.stopPropagation()"><div class="mbox">
+  <h3 style="margin:0">CHECKOUT</h3><div style="background:#f4f9fc;padding:8px;border-radius:10px;margin:8px 0"><div id="pn"></div><strong id="pa" style="font-size:17px"></strong></div>
+  <div class="row" style="margin-bottom:8px"><button class="btn" style="flex:1;padding:7px" onclick="onl.style.display='block';qr.style.display='none'">Online</button><button class="btn" style="flex:1;padding:7px" onclick="onl.style.display='none';qr.style.display='block'">Scanner</button></div>
+  <div id="onl"><a id="ulnk"><button class="opt">📱 UPI App (GPay/PhonePe/Paytm)</button></a><button class="opt" onclick="alert('Card Gateway')">💳 Debit / Credit Card</button><button class="opt" onclick="alert('Net Banking')">🏦 Net Banking</button></div>
+  <div id="qr" style="display:none"><img id="qimg" src="bank_qr.jpeg" onclick="qfile.click()" style="width:150px;height:150px;object-fit:contain;border:2px solid #1a1a5e;border-radius:10px;cursor:pointer"><input type="file" id="qfile" accept="image/*" hidden onchange="setQR(event)"><div style="background:#f0fdf4;padding:6px;border-radius:8px;margin-top:6px;font-size:11px;color:#166534"><b>Product:</b> <span id="qi"></span> | <b>Amt:</b> <span id="qp"></span><br>🔒 Safe Direct Bank QR</div></div>
+  <button class="btn" style="background:#ef4444;margin-top:10px" onclick="mod.style.display='none'">Close</button>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
